@@ -1,6 +1,7 @@
 # TalentPulse — Odoo + ML + Power BI Attrition & Risk Analytics
 
 > Built this for **Al-Sharq Logistics & Tech Solutions** to connect Odoo HR data, an XGBoost attrition model, and a Power BI executive dashboard in one clean pipeline. No guesswork—just actual signals from attendance, leave, and tenure.
+
 > *Note: Al-Sharq Logistics & Tech Solutions is a fictional company created for this portfolio project. All employee records, attendance logs, and metrics are 100% synthetic.*
 
 ---
