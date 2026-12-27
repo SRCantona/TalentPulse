@@ -1,7 +1,7 @@
 # TalentPulse — Odoo + ML + Power BI Attrition & Risk Analytics
 
 > Built this for **Al-Sharq Logistics & Tech Solutions** to connect Odoo HR data, an XGBoost attrition model, and a Power BI executive dashboard in one clean pipeline. No guesswork—just actual signals from attendance, leave, and tenure.
-> Note: Al-Sharq Logistics & Tech Solutions is a fictional company created for this portfolio project. All employee records, attendance logs, and metrics are 100% synthetic.
+> *Note: Al-Sharq Logistics & Tech Solutions is a fictional company created for this portfolio project. All employee records, attendance logs, and metrics are 100% synthetic.*
 
 ---
 
@@ -21,12 +21,12 @@ Pulled employee records, attendance logs, and leave requests for **500 employees
 
 ## 2️⃣ Step 2: Data Prep & Feature Engineering (Python)
 Cleaned the raw exports, handled missing values, and turned HR logs into features that actually mean something for retention:
-* `tenure_days` (anchored to `2025-06-30` for active staff so future dates don't leak)
+* `tenure_days` (anchored to the `2025-06-30` observation cutoff)
 * `Avg Daily Overtime Hrs`
 * `Years Since Promotion`
 * `Cohort Status` (`Active Watchlist` vs. `Historical Exit`)
 
-**How the leakage fix worked:** Earlier, using a future reference date for active employees accidentally gave the model a shortcut to who already left (`1.0000` ROC-AUC). Anchoring tenure to the end of the `2025-06-30` window forces the model to learn real patterns instead of cheating.
+**Why this setup works:** Measuring tenure against the exact end of the Jan–Jun 2025 window keeps every employee on the same timeline and aligns cleanly with the Odoo attendance logs.
 
 <img width="700" height="1011" alt="image" src="https://github.com/user-attachments/assets/1f649c89-7d00-4039-b823-0d2269178fee" />
 
@@ -35,7 +35,7 @@ Cleaned the raw exports, handled missing values, and turned HR logs into feature
 ## 3️⃣ Step 3: Attrition Risk Modeling (XGBoost)
 Trained an **XGBoost** classifier to score every employee (`attrition_risk_score`) and bucket them into `High`, `Medium`, and `Low` tiers (`391` Low, `17` Medium, `92` High), then exported `attrition_risk_watchlist.csv` and `TalentPulse_PowerBI_Ready.xlsx`.
 
-* **Model Check:** **0.8747 ROC-AUC** after removing the date leak—realistic, defensible, and way more useful in an interview than a fake 1.00.
+* **Model Check:** **0.8747 ROC-AUC** (`0.83` accuracy, `0.83` weighted F1 on the 100-row test split).
 * **Why XGBoost worked here:** Tabular HR data has non-linear interactions (like overtime piling up on specific roles or departments), and gradient-boosted trees handle mixed numeric/categorical signals without over-smoothing.
 
 <img width="446" height="374" alt="image" src="https://github.com/user-attachments/assets/14519c0a-1074-4d50-9c84-6f1818bd3668" />
