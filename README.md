@@ -75,3 +75,16 @@ Hooked the scored outputs into Power BI with a custom theme (`TalentPulse_Execut
 **Takeaway:** Not every technical/ops slice is on fire—filtering lets leadership separate structural retention problems from normal churn.
 
 <img width="1920" height="1245" alt="TalentPulse_Filtered_04_Engineering_IT" src="https://github.com/user-attachments/assets/a8daf582-1474-4441-ad8b-6ba121780e5d" />
+
+---
+
+## Conclusion
+This project started as a way to stop looking at HR data in separate spreadsheets and actually connect the dots from raw ERP logs to executive decisions. By pulling **Odoo HR** records, scoring attrition risk with **XGBoost** (`0.8747` ROC-AUC), and bringing it all into **Power BI**, the end result isn't just a retrospective report—it's a working watchlist HR can act on.
+
+The data makes a few priorities obvious:
+* **Fix the pressure points first:** **Warehouse & Logistics** (`35.2%` attrition) and the **Dammam branch** (`20.8%`) are carrying way more turnover than the rest of the company.
+* **Watch the burnout signals:** Exited employees averaged more daily overtime (`1.39 hrs` vs. `0.81 hrs`) and waited longer between promotions, so workload and career progression belong right next to salary in retention conversations.
+* **Make it operational:** Use the `High` and `Medium` risk tiers for monthly manager check-ins instead of waiting for exit interviews to find out something was wrong.
+
+Overall, **TalentPulse** shows how a clean, end-to-end pipeline—from Odoo extraction to ML scoring to an interactive dashboard—turns everyday operational logs into something leadership can actually use.
+
